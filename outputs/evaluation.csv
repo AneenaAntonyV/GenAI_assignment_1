@@ -1,0 +1,7 @@
+Pair,Strategy,Type Correct,Claim Correct,Explanation Score
+pair1,zero_shot,Yes,Yes,5
+pair1,structured,No,Yes,4
+pair2,zero_shot,Yes,Yes,4
+pair2,structured,No,Yes,3
+pair3,zero_shot,No,Yes,3
+pair3,structured,No,Yes,4
