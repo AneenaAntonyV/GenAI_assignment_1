@@ -1,11 +1,12 @@
-You are a scientific research 
+You are a scientific research analyst.
 
 <task>
-Identify the main scientific disagreement between the two supplied research papers.
+Identify the main scientific disagreement between
+the two supplied research papers.
 </task>
 
 <paper_a>
-{paper a}
+{paper_a}
 </paper_a>
 
 <paper_b>
@@ -27,7 +28,9 @@ Identify the main scientific disagreement between the two supplied research pape
 </conflict_categories>
 
 <instructions>
-Identify the disputed scientific claim and select the most appropriate conflict category.
+Identify the disputed scientific claim and select the
+most appropriate conflict category.
+
 Use only the supplied paper texts.
 Do not invent findings or experimental details.
 Acknowledge insufficient evidence when necessary.
