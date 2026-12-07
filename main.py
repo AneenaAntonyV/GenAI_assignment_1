@@ -58,11 +58,30 @@ def build_prompt(pair, strategy):
         BASE_DIR / "prompts" / f"{strategy}.txt"
     )
 
-    return template.replace(
+    # Check that both paper placeholders exist.
+    if "{paper_a}" not in template:
+        raise ValueError(
+            f"Missing paper_a placeholder in {strategy}.txt"
+        )
+
+    if "{paper_b}" not in template:
+        raise ValueError(
+            f"Missing paper_b placeholder in {strategy}.txt"
+        )
+
+    prompt = template.replace(
         "{paper_a}", paper_a
     ).replace(
         "{paper_b}", paper_b
     )
+
+    # Verify both papers are included.
+    if paper_a not in prompt or paper_b not in prompt:
+        raise ValueError(
+            f"Paper text missing in {pair}_{strategy}"
+        )
+
+    return prompt
 
 
 def parse_response(answer):
@@ -86,7 +105,9 @@ def parse_response(answer):
         raise ValueError("Expected a JSON object")
 
     if set(result) != required:
-        raise ValueError("Invalid JSON fields")
+        raise ValueError(
+            f"Invalid JSON fields. Received: {list(result.keys())}"
+        )
 
     if any(
         not isinstance(value, str) or not value.strip()
@@ -95,7 +116,9 @@ def parse_response(answer):
         raise ValueError("Invalid or empty JSON value")
 
     if result["conflict_type"] not in CONFLICT_TYPES:
-        raise ValueError("Invalid conflict category")
+        raise ValueError(
+            f"Invalid conflict category: {result['conflict_type']}"
+        )
 
     return result
 
@@ -120,6 +143,8 @@ def main():
 
         for strategy in STRATEGIES:
             build_prompt(pair, strategy)
+
+    print("All gold labels and prompts validated.")
 
     # Create a unique experiment folder.
     run_id = datetime.now(timezone.utc).strftime(
@@ -201,7 +226,13 @@ def main():
                     result
                 )
 
-                print(json.dumps(result, indent=4))
+                print(
+                    json.dumps(
+                        result,
+                        indent=4,
+                        ensure_ascii=False
+                    )
+                )
 
                 log.append({
                     "experiment": name,
@@ -210,12 +241,20 @@ def main():
 
             except Exception as error:
 
-                print("Error:", type(error).__name__)
+                # Show detailed validation errors without
+                # exposing sensitive API request information.
+                if isinstance(error, ValueError):
+                    error_message = str(error)
+                else:
+                    error_message = type(error).__name__
+
+                print("Error:", error_message)
 
                 log.append({
                     "experiment": name,
                     "status": "failed",
-                    "error": type(error).__name__
+                    "error_type": type(error).__name__,
+                    "error": error_message
                 })
 
             save_json(
@@ -227,8 +266,7 @@ def main():
             time.sleep(2)
 
     successful = sum(
-        item["status"] == "success"
-        for item in log
+        item["status"] == "success" for item in log
     )
 
     print(f"\nSuccessful experiments: {successful}/6")
