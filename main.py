@@ -2,12 +2,12 @@ import json
 import re
 import shutil
 import sys
+import time
+
 from pathlib import Path
 from datetime import datetime, timezone
+from importlib.metadata import version
 
-import torch
-import transformers
-import accelerate
 from model import create_model
 
 
@@ -27,6 +27,7 @@ CONFLICT_TYPES = [
 
 
 def read_text(path):
+
     text = path.read_text(encoding="utf-8").strip()
 
     if not text or "REPLACE_WITH_" in text:
@@ -36,6 +37,7 @@ def read_text(path):
 
 
 def save_json(path, data):
+
     path.write_text(
         json.dumps(data, indent=4, ensure_ascii=False),
         encoding="utf-8"
@@ -43,6 +45,7 @@ def save_json(path, data):
 
 
 def build_prompt(pair, strategy):
+
     paper_a = read_text(
         BASE_DIR / "inputs" / f"{pair}_a.txt"
     )
@@ -63,6 +66,7 @@ def build_prompt(pair, strategy):
 
 
 def parse_response(answer):
+
     answer = re.sub(
         r"^```(?:json)?\s*|\s*```$",
         "",
@@ -97,12 +101,14 @@ def parse_response(answer):
 
 
 def main():
+
     config = json.loads(
         read_text(BASE_DIR / "config.json")
     )
 
-    # Check gold labels and input files before inference.
+    # Validate gold labels and input files.
     for pair in PAIRS:
+
         gold = json.loads(
             read_text(
                 BASE_DIR / "gold_labels" / f"{pair}.json"
@@ -115,7 +121,7 @@ def main():
         for strategy in STRATEGIES:
             build_prompt(pair, strategy)
 
-    # Create a separate folder for every experiment run.
+    # Create a unique experiment folder.
     run_id = datetime.now(timezone.utc).strftime(
         "%Y%m%d_%H%M%S_%f"
     )
@@ -123,11 +129,12 @@ def main():
     output_dir = BASE_DIR / "outputs" / run_id
     output_dir.mkdir(parents=True)
 
-    # Preserve inputs and source code for reproducibility.
+    # Preserve the experiment inputs and code.
     snapshot = output_dir / "snapshot"
     snapshot.mkdir()
 
     for folder in ["inputs", "gold_labels", "prompts"]:
+
         shutil.copytree(
             BASE_DIR / folder,
             snapshot / folder
@@ -139,54 +146,54 @@ def main():
         "main.py",
         "requirements.txt"
     ]:
+
         shutil.copy2(
             BASE_DIR / filename,
             snapshot / filename
         )
 
-    # Load the selected language model.
+    # Connect to the language model API.
     llm = create_model(config)
 
-    # Save model and environment settings.
+    # Save experiment settings without the API key.
     save_json(output_dir / "settings.json", {
         "configuration": config,
-        "model_revision": llm.revision,
-        "python": sys.version,
-        "torch": torch.__version__,
-        "transformers": transformers.__version__,
-        "accelerate": accelerate.__version__,
-        "gpu": torch.cuda.get_device_name(0),
-        "precision": str(llm.model.dtype)
+        "provider": "Groq",
+        "execution_environment": "Local Python using API",
+        "python_version": sys.version,
+        "groq_version": version("groq"),
+        "dotenv_version": version("python-dotenv"),
+        "input_type": "abstracts",
+        "run_id": run_id
     })
 
     log = []
 
-    # Run both prompting strategies for all three pairs.
+    # Execute both strategies for all three pairs.
     for pair in PAIRS:
+
         for strategy in STRATEGIES:
 
             name = f"{pair}_{strategy}"
+
             print(f"\nRunning: {name}")
 
             try:
+
                 prompt = build_prompt(pair, strategy)
 
-                # Save the exact prompt.
                 (output_dir / f"{name}_prompt.txt").write_text(
                     prompt,
                     encoding="utf-8"
                 )
 
-                # Generate the model response.
                 answer = llm.generate(prompt)
 
-                # Save the original model response.
                 (output_dir / f"{name}_raw.txt").write_text(
                     answer,
                     encoding="utf-8"
                 )
 
-                # Validate and save the JSON prediction.
                 result = parse_response(answer)
 
                 save_json(
@@ -202,18 +209,22 @@ def main():
                 })
 
             except Exception as error:
-                print("Error:", error)
+
+                print("Error:", type(error).__name__)
 
                 log.append({
                     "experiment": name,
                     "status": "failed",
-                    "error": str(error)
+                    "error": type(error).__name__
                 })
 
             save_json(
                 output_dir / "experiment_log.json",
                 log
             )
+
+            # Brief pause between API requests.
+            time.sleep(2)
 
     successful = sum(
         item["status"] == "success"

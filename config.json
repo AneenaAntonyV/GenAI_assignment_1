@@ -1,11 +1,9 @@
 {
-    "backend": "huggingface",
-    "model_name": "Qwen/Qwen2.5-3B-Instruct",
-    "revision": null,
-    "seed": 42,
-    "max_input_tokens": 4096,
+    "backend": "groq",
+    "model_name": "openai/gpt-oss-20b",
     "generation": {
-        "do_sample": false,
-        "max_new_tokens": 512
+        "temperature": 0,
+        "max_completion_tokens": 1024,
+        "reasoning_effort": "low"
     }
 }
