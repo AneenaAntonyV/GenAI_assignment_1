@@ -1,0 +1,17 @@
+{
+"pair_id": "vadakkumchery-pair1",
+"domain": "computer science",
+"paper_a": {
+"title": "Chain-of-Thought Prompting for Speech Translation", "authors": "Ke Hu, Zhehuai Chen, Chao-Han Huck Yang, Piotr Żelasko, Oleksii Hrinchuk, Vitaly Lavrukhin, Jagadeesh Balam, Boris Ginsburg", "year": 2025,
+"doi_or_url": "https://doi.org/10.1109/ICASSP49660.2025.10890560"
+},
+"paper_b": {
+"title": "Revisiting Direct Speech-to-Text Translation with Speech LLMs: Better Scaling than CoT Prompting?", "authors": "Oriol Pareras, Gerard I. Gállego, Federico Costa, Cristina España-Bonet, Javier Hernando", "year": 2026,
+"doi_or_url": "https://arxiv.org/abs/2510.03093"
+},
+"conflicting_claim": "Chain-of-Thought prompting is more effective than direct prompting for speech-to-text translation.",
+"conflict_type": "methodological_disagreement",
+"evidence_a": "Abstract and Section IV-A: The proposed two-step transcription and translation approach improves translation performance by an average of 2.4 BLEU points across six translation directions compared with speech-only prompting.",
+"evidence_b": "Sections 3 and 4: Experiments using increasing amounts of speech-to-text translation training data show that direct prompting improves more consistently as the training dataset grows.",
+"explanation": "Hu et al. show that CoT prompting improves speech translation accuracy, whereas Pareras et al. find that direct prompting scales better with increasing training data. The disagreement arises from differences in experimental and training conditions."
+}

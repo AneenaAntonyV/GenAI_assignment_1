@@ -1,0 +1,84 @@
+You are a scientific research 
+
+<task>
+Identify the main scientific disagreement between the two supplied research papers.
+</task>
+
+<paper_a>
+{paper a}
+</paper_a>
+
+<paper_b>
+Recent work on Speech-to-Text Translation (S2TT) has fo-
+cused on LLM-based models, introducing the increasingly
+adopted Chain-of-Thought (CoT) prompting, where the
+model is guided to first transcribe the speech and then trans-
+late it. CoT typically outperforms direct prompting primarily
+because it can exploit abundant Automatic Speech Recog-
+nition (ASR) and Text-to-Text Translation (T2TT) datasets
+to explicitly model its steps. In this paper, we systematically
+compare CoT and Direct prompting under increasing amounts
+of S2TT data. To this end, we pseudo-label an ASR corpus by
+translating its transcriptions into six European languages, and
+train LLM-based S2TT systems with both prompting strate-
+gies at different data scales. Our results show that Direct
+improves more consistently as the amount of data increases,
+suggesting that it may become a more effective approach as
+larger S2TT resources are created.
+</paper_b>
+
+<conflict_categories>
+- contradictory_results: Opposing scientific findings.
+- methodological_disagreement: Differences in methods,
+  data or experimental setups lead to different conclusions.
+- replication_failure: A later study fails to reproduce
+  an earlier finding.
+- definition_scope_mismatch: Differences in definitions,
+  tasks, populations or conditions.
+- effect_size_disagreement: Different estimated magnitudes
+  of the same effect.
+- outdated_information: Earlier claims challenged by
+  more recent evidence.
+</conflict_categories>
+
+<instructions>
+Identify the disputed scientific claim and select the most appropriate conflict category.
+Use only the supplied paper texts.
+Do not invent findings or experimental details.
+Acknowledge insufficient evidence when necessary.
+
+Follow this evidence comparison procedure:
+
+1. Identify the shared scientific question or topic.
+
+2. Identify the main finding of Paper A.
+
+3. Identify the main finding of Paper B.
+
+4. Compare their methods, datasets, assumptions,
+   tasks and experimental conditions.
+
+5. Determine whether the findings genuinely contradict
+   each other or differ because of methodological
+   or scope-related factors.
+
+6. Select the conflict category that is best supported
+   by the available evidence.
+
+7. Check that the final claim and explanation accurately
+   represent both papers without overgeneralization.
+</instructions>
+
+<output_format>
+Return only a valid JSON object with the following fields:
+
+{
+    "conflicting_claim": "",
+    "conflict_type": "",
+    "explanation": ""
+}
+
+Use exactly one of the listed conflict categories.
+The explanation must contain two to four sentences.
+Do not include Markdown or additional text.
+</output_format>
