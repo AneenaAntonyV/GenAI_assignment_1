@@ -1,0 +1,9 @@
+{
+    "backend": "groq",
+    "model_name": "openai/gpt-oss-20b",
+    "generation": {
+        "temperature": 0,
+        "max_completion_tokens": 1024,
+        "reasoning_effort": "low"
+    }
+}

@@ -1,0 +1,5 @@
+{
+    "conflicting_claim": "Whether Chain-of-Thought (CoT) prompting is more effective than Direct prompting for Speech-to-Text Translation (S2TT).",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A reports that a CoT approach using ASR transcripts as prompts yields a 2.4 BLEU improvement over speech prompting alone, while Paper B finds that Direct prompting gains more consistently as the amount of S2TT data increases. The disagreement arises from different experimental designs, data scales, and evaluation settings, leading to contrasting conclusions about which prompting strategy is superior."
+}

@@ -1,0 +1,5 @@
+{
+    "conflicting_claim": "Whether incorporating higher‑order inference and iterative refinement improves coreference resolution accuracy on the OntoNotes benchmark, versus the claim that a simplified baseline without such complexity can achieve superior performance.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that a fully differentiable higher‑order inference module yields significant accuracy gains while remaining efficient. Paper B argues that a streamlined model without higher‑order inference actually outperforms recent extensions on the same benchmark, implying that added complexity is unnecessary. The two studies therefore present opposing empirical findings on the same task and dataset."
+}

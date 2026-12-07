@@ -1,0 +1,5 @@
+{
+    "conflicting_claim": "Step‑by‑step (chain‑of‑thought) prompting improves performance on reasoning benchmarks, whereas in recommendation tasks it reduces accuracy.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A demonstrates that adding a simple “Let’s think step by step” prompt yields large gains on arithmetic and symbolic reasoning tasks, implying step‑by‑step reasoning is beneficial. Paper B finds that, for recommendation tasks, step‑by‑step reasoning prompts actually lower accuracy compared to simpler prompts, suggesting the technique is not universally helpful. The two studies therefore present opposing empirical results regarding the utility of step‑by‑step prompting across different NLP tasks."
+}

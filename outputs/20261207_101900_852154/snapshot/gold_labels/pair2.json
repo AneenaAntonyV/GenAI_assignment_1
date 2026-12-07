@@ -1,0 +1,17 @@
+{
+"pair_id": "Vadakkumchery-pair2",
+"domain": "computer science - Natural Language Processing",
+"paper_a": {
+"title": "Higher-order Coreference Resolution with Coarse-to-fine Inference", "authors": "Kenton Lee, Luheng He, Luke Zettlemoyer", "year": 2018,
+"doi_or_url": "https://doi.org/10.18653/v1/N18-2108"
+},
+"paper_b": {
+"title": "End-to-End Neural Coreference Resolution Revisited: A Simple Yet Effective Baseline", "authors": "Tuan Manh Lai, Trung Bui, Doo Soon Kim", "year": 2022,
+"doi_or_url": "https://arxiv.org/abs/2107.01700"
+},
+"conflicting_claim": "Higher-order inference is necessary for achieving better performance in end-to-end neural coreference resolution",
+"conflict_type": "methodological_disagreement",
+"evidence_a": "Sections 5 and 6, Table 1: Adding second-order inference to the coarse-to-fine coreference resolution model increases the average F1 score from 72.6 to 73.0 on the English CoNLL-2012 benchmark.",
+"evidence_b": "Section 3, Table 1: The simplified end-to-end coreference resolution model achieves an average F1 score of 79.7 on the OntoNotes benchmark, compared with 79.6 for the more complex coarse-to-fine model using SpanBERT-large.",
+"explanation": "Lee et al. show that higher-order inference improves coreference resolution, whereas Lai et al. achieve competitive performance using a simpler Transformer-based architecture. This challenges the necessity of higher-order inference under different experimental conditions."
+}

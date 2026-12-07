@@ -1,0 +1,72 @@
+You are a scientific research analyst.
+
+<task>
+Identify the main scientific disagreement between
+the two supplied research papers.
+</task>
+
+<paper_a>
+{paper_a}
+</paper_a>
+
+<paper_b>
+{paper_b}
+</paper_b>
+
+<conflict_categories>
+- contradictory_results: Opposing scientific findings.
+- methodological_disagreement: Differences in methods,
+  data or experimental setups lead to different conclusions.
+- replication_failure: A later study fails to reproduce
+  an earlier finding.
+- definition_scope_mismatch: Differences in definitions,
+  tasks, populations or conditions.
+- effect_size_disagreement: Different estimated magnitudes
+  of the same effect.
+- outdated_information: Earlier claims challenged by
+  more recent evidence.
+</conflict_categories>
+
+<instructions>
+Identify the disputed scientific claim and select the
+most appropriate conflict category.
+
+Use only the supplied paper texts.
+Do not invent findings or experimental details.
+Acknowledge insufficient evidence when necessary.
+
+Follow this evidence comparison procedure:
+
+1. Identify the shared scientific question or topic.
+
+2. Identify the main finding of Paper A.
+
+3. Identify the main finding of Paper B.
+
+4. Compare their methods, datasets, assumptions,
+   tasks and experimental conditions.
+
+5. Determine whether the findings genuinely contradict
+   each other or differ because of methodological
+   or scope-related factors.
+
+6. Select the conflict category that is best supported
+   by the available evidence.
+
+7. Check that the final claim and explanation accurately
+   represent both papers without overgeneralization.
+</instructions>
+
+<output_format>
+Return only a valid JSON object with the following fields:
+
+{
+    "conflicting_claim": "",
+    "conflict_type": "",
+    "explanation": ""
+}
+
+Use exactly one of the listed conflict categories.
+The explanation must contain two to four sentences.
+Do not include Markdown or additional text.
+</output_format>

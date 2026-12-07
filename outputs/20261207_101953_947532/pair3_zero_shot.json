@@ -1,0 +1,5 @@
+{
+    "conflicting_claim": "Step‑by‑step (chain‑of‑thought) prompting improves model performance.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A reports that adding a simple “Let’s think step by step” prompt dramatically boosts accuracy on arithmetic and symbolic reasoning benchmarks, whereas Paper B finds that step‑by‑step reasoning prompts actually reduce accuracy in single‑user recommendation tasks. The two studies use different tasks, datasets, and evaluation metrics, leading to opposing conclusions about the utility of this prompting style. Thus the disagreement stems from methodological differences in experimental setup and task selection."
+}

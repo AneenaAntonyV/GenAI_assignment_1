@@ -1,0 +1,84 @@
+You are a scientific reseach analyst
+
+<task>
+Identify the main scientific disagreement between the two supplied reseach papers.
+</task>
+
+<paper_a>
+Large language models (LLMs) have demonstrated
+remarkable advancements in language understanding and gen-
+eration. Building on the success of text-based LLMs, recent
+research has adapted these models to use speech embeddings for
+prompting, resulting in Speech-LLM models that exhibit strong
+performance in automatic speech recognition (ASR) and auto-
+matic speech translation (AST). In this work, we propose a novel
+approach to leverage ASR transcripts as prompts for AST in a
+Speech-LLM built on an encoder-decoder text LLM. The Speech-
+LLM model consists of a speech encoder and an encoder-decoder
+structure Megatron-T5. By first decoding speech to generate ASR
+transcripts and subsequently using these transcripts along with
+encoded speech for prompting, we guide the speech translation
+in a two-step process like chain-of-thought (CoT) prompting.
+Low-rank adaptation (LoRA) is used for the T5 LLM for
+model adaptation and shows superior performance to full model
+fine-tuning. Experimental results show that the proposed CoT
+prompting significantly improves AST performance, achieving an
+average increase of 2.4 BLEU points across 6 En→X or X→En
+AST tasks compared to speech prompting alone. Additionally,
+compared to a related CoT prediction method that predicts a
+concatenated sequence of ASR and AST transcripts, our method
+performs better by an average of 2 BLEU points.
+</paper_a>
+
+<paper_b>
+Recent work on Speech-to-Text Translation (S2TT) has fo-
+cused on LLM-based models, introducing the increasingly
+adopted Chain-of-Thought (CoT) prompting, where the
+model is guided to first transcribe the speech and then trans-
+late it. CoT typically outperforms direct prompting primarily
+because it can exploit abundant Automatic Speech Recog-
+nition (ASR) and Text-to-Text Translation (T2TT) datasets
+to explicitly model its steps. In this paper, we systematically
+compare CoT and Direct prompting under increasing amounts
+of S2TT data. To this end, we pseudo-label an ASR corpus by
+translating its transcriptions into six European languages, and
+train LLM-based S2TT systems with both prompting strate-
+gies at different data scales. Our results show that Direct
+improves more consistently as the amount of data increases,
+suggesting that it may become a more effective approach as
+larger S2TT resources are created.
+</paper_b>
+
+<conflict_categories>
+- contradictory_results: Opposing scientific findings.
+- methodological_disagreement: Differences in methods,
+  data or experimental setups lead to different conclusions.
+- replication_failure: A later study fails to reproduce
+  an earlier finding.
+- definition_scope_mismatch: Differences in definitions,
+  tasks, populations or conditions.
+- effect_size_disagreement: Different estimated magnitudes
+  of the same effect.
+- outdated_information: Earlier claims challenged by
+  more recent evidence.
+</conflict_categories>
+
+<instructions>
+Identify the disputed scientific claim and select the most appropriate conflict category
+Use only the supplied paper texts.
+Do not invent findings or experiment details.
+Acknowledge insufficient evidence when necessary
+</instructions>
+
+<output_format>
+Return only a valied JSON object with the following fields:
+{
+    "conflicting_claim":"",
+    "conflict_type":"",
+    "explanation":""
+}
+
+Use exactly one of the listed conflict conflict categories.
+The explanation must contain two to four sentences.
+Do not include Markdowm or additonal text.
+</output_format>

@@ -1,0 +1,17 @@
+We introduce a fully differentiable approxima-
+tion to higher-order inference for coreference
+resolution. Our approach uses the antecedent
+distribution from a span-ranking architecture
+as an attention mechanism to iteratively re-
+fine span representations. This enables the
+model to softly consider multiple hops in the
+predicted clusters. To alleviate the computa-
+tional cost of this iterative process, we intro-
+duce a coarse-to-fine approach that incorpo-
+rates a less accurate but more efficient bilin-
+ear factor, enabling more aggressive pruning
+without hurting accuracy. Compared to the ex-
+isting state-of-the-art span-ranking approach,
+our model significantly improves accuracy on
+the English OntoNotes benchmark, while be-
+ing far more computationally efficient.

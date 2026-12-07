@@ -1,0 +1,17 @@
+{
+"pair_id": "lastname-pair1",
+"domain": "computer science - Prompt Engineering and Recommender Systems",
+"paper_a": {
+"title": "Large Language Models are Zero-Shot Reasoners", "authors": "Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yutaka Matsuo, Yusuke Iwasawa", "year": 2022,
+"doi_or_url": "https://arxiv.org/abs/2205.11916"
+},
+"paper_b": {
+"title": "Revisiting Prompt Engineering: A Comprehensive Evaluation for LLM-based Personalized Recommendation", "authors": "Genki Kusano, Kosuke Akimoto, Kunihiro Takeoka", "year": 2025,
+"doi_or_url": "https://arxiv.org/abs/2507.13525"
+},
+"conflicting_claim": "The effectiveness of step-by-step Chain-of-Thought prompting in improving LLM performance generalizes across different tasks.",
+"conflict_type": "definition_scope_mismatch",
+"evidence_a": "Abstract and experimental results: Zero-shot Chain-of-Thought prompting increases MultiArith accuracy from 17.7% to 78.7% and GSM8K accuracy from 10.4% to 40.7% using InstructGPT.",
+"evidence_b": "Section 4.1.2: The evaluation finds that commonly used NLP prompting techniques, including Step-by-Step prompting, do not improve personalized recommendation accuracy. Some experimental settings also show reduced accuracy.",
+"explanation": "Kojima et al. demonstrate that step-by-step prompting improves reasoning performance, whereas Kusano et al. find no consistent improvement in personalized recommendation. The apparent disagreement arises from differences in task scope."
+}

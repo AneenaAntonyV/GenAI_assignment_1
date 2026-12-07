@@ -1,0 +1,26 @@
+[
+    {
+        "experiment": "pair1_zero_shot",
+        "status": "success"
+    },
+    {
+        "experiment": "pair1_structured",
+        "status": "success"
+    },
+    {
+        "experiment": "pair2_zero_shot",
+        "status": "success"
+    },
+    {
+        "experiment": "pair2_structured",
+        "status": "success"
+    },
+    {
+        "experiment": "pair3_zero_shot",
+        "status": "success"
+    },
+    {
+        "experiment": "pair3_structured",
+        "status": "success"
+    }
+]

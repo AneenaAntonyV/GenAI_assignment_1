@@ -1,0 +1,18 @@
+{
+    "configuration": {
+        "backend": "groq",
+        "model_name": "openai/gpt-oss-20b",
+        "generation": {
+            "temperature": 0,
+            "max_completion_tokens": 1024,
+            "reasoning_effort": "low"
+        }
+    },
+    "provider": "Groq",
+    "execution_environment": "Local Python using API",
+    "python_version": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "groq_version": "1.7.0",
+    "dotenv_version": "1.2.4",
+    "input_type": "abstracts",
+    "run_id": "20261207_101953_947532"
+}
